@@ -1,0 +1,2270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Petualangan Cerdas Bahasa Indonesia - SDN Pakuhaji I</title>
+  <!-- Google Fonts: Fredoka & Nunito untuk tampilan 3D Cartoon ramah anak -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Palet Warna Cerah Dunia Literasi */
+      --sky-top: #38BDF8;
+      --sky-mid: #BAE6FD;
+      --sky-bottom: #E0F2FE;
+      --primary-blue: #2563EB;
+      --primary-blue-dark: #1D4ED8;
+      --primary-blue-shadow: #1E3A8A;
+      
+      --sunny-yellow: #FACC15;
+      --sunny-yellow-dark: #EAB308;
+      --sunny-yellow-shadow: #A16207;
+      
+      --leaf-green: #22C55E;
+      --leaf-green-dark: #16A34A;
+      --leaf-green-shadow: #14532D;
+      
+      --coral-red: #EF4444;
+      --coral-red-dark: #DC2626;
+      --coral-red-shadow: #7F1D1D;
+      
+      --purple-accent: #8B5CF6;
+      --purple-shadow: #4C1D95;
+      
+      --card-bg: #FFFFFF;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --border-soft: #CBD5E1;
+      
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(180deg, #0EA5E9 0%, #7DD3FC 45%, #DCFCE7 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', cursive, sans-serif;
+      letter-spacing: 0.3px;
+    }
+
+    /* ================= BACKGROUND DEKORASI DUNIA LITERASI ================= */
+    .bg-decorations {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 999px;
+      filter: drop-shadow(0 8px 12px rgba(14, 165, 233, 0.15));
+      animation: floatCloud linear infinite;
+    }
+    .cloud::before, .cloud::after {
+      content: '';
+      position: absolute;
+      background: inherit;
+      border-radius: 50%;
+    }
+    .cloud-1 { width: 140px; height: 46px; top: 8%; left: -160px; animation-duration: 38s; }
+    .cloud-1::before { width: 64px; height: 64px; top: -32px; left: 22px; }
+    .cloud-1::after { width: 48px; height: 48px; top: -20px; left: 72px; }
+
+    .cloud-2 { width: 180px; height: 54px; top: 22%; left: -200px; animation-duration: 52s; animation-delay: -18s; opacity: 0.75; }
+    .cloud-2::before { width: 80px; height: 80px; top: -40px; left: 30px; }
+    .cloud-2::after { width: 60px; height: 60px; top: -25px; left: 95px; }
+
+    .floating-item {
+      position: absolute;
+      animation: bobbing 4s ease-in-out infinite;
+      opacity: 0.9;
+    }
+
+    @keyframes floatCloud {
+      from { transform: translateX(0); }
+      to { transform: translateX(calc(100vw + 250px)); }
+    }
+
+    @keyframes bobbing {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(4deg); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.6); }
+      50% { box-shadow: 0 0 0 12px rgba(250, 204, 21, 0); }
+    }
+
+    /* ================= TOP UTILITY BAR ================= */
+    .top-bar {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .school-pill {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--primary-blue-dark);
+      box-shadow: 0 4px 0 rgba(30, 58, 138, 0.15);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid #FFFFFF;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* ================= TOMBOL GAYA 3D CARTOON ================= */
+    .btn-3d {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+      text-decoration: none;
+      user-select: none;
+      position: relative;
+    }
+
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(4px);
+    }
+
+    .btn-3d:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      filter: grayscale(35%);
+    }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #3B82F6 0%, #2563EB 100%);
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 var(--primary-blue-shadow), 0 8px 16px rgba(37, 99, 235, 0.3);
+      border: 2px solid #60A5FA;
+    }
+    .btn-blue:active:not(:disabled) {
+      box-shadow: 0 1px 0 var(--primary-blue-shadow);
+    }
+
+    .btn-yellow {
+      background: linear-gradient(180deg, #FDE047 0%, #FACC15 100%);
+      color: #713F12;
+      box-shadow: 0 5px 0 var(--sunny-yellow-shadow), 0 8px 16px rgba(234, 179, 8, 0.35);
+      border: 2px solid #FEF08A;
+    }
+    .btn-yellow:active:not(:disabled) {
+      box-shadow: 0 1px 0 var(--sunny-yellow-shadow);
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, #4ADE80 0%, #22C55E 100%);
+      color: #FFFFFF;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 5px 0 var(--leaf-green-shadow), 0 8px 16px rgba(22, 163, 74, 0.35);
+      border: 2px solid #86EFAC;
+    }
+    .btn-green:active:not(:disabled) {
+      box-shadow: 0 1px 0 var(--leaf-green-shadow);
+    }
+
+    .btn-red {
+      background: linear-gradient(180deg, #F87171 0%, #EF4444 100%);
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 var(--coral-red-shadow), 0 8px 16px rgba(220, 38, 38, 0.3);
+      border: 2px solid #FCA5A5;
+    }
+    .btn-red:active:not(:disabled) {
+      box-shadow: 0 1px 0 var(--coral-red-shadow);
+    }
+
+    .btn-white {
+      background: #FFFFFF;
+      color: var(--primary-blue-dark);
+      box-shadow: 0 4px 0 #94A3B8, 0 6px 12px rgba(15, 23, 42, 0.1);
+      border: 2px solid #E2E8F0;
+    }
+    .btn-white:active:not(:disabled) {
+      box-shadow: 0 1px 0 #94A3B8;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      border-radius: 12px;
+    }
+
+    .btn-lg {
+      padding: 15px 28px;
+      font-size: 1.15rem;
+      border-radius: 18px;
+    }
+
+    /* ================= CONTAINER UTAMA & SCREEN ================= */
+    .main-container {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 8px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .screen {
+      display: none;
+      animation: popIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    /* Kartu Utama 3D */
+    .card-3d {
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: 0 10px 0 #CBD5E1, 0 20px 40px rgba(15, 23, 42, 0.16);
+      border: 4px solid #FFFFFF;
+      position: relative;
+    }
+
+    /* ================= HALAMAN 1: PEMBUKA ================= */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-illustration {
+      background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 50%, #DCFCE7 100%);
+      border-radius: 24px;
+      padding: 20px;
+      text-align: center;
+      border: 3px dashed #93C5FD;
+      position: relative;
+    }
+
+    .badge-sas {
+      display: inline-block;
+      background: var(--sunny-yellow);
+      color: #713F12;
+      font-weight: 900;
+      font-size: 0.8rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      box-shadow: 0 3px 0 var(--sunny-yellow-shadow);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .game-title {
+      font-size: 2.1rem;
+      line-height: 1.15;
+      color: var(--primary-blue-dark);
+      text-shadow: 2px 2px 0 #BAE6FD;
+      margin-bottom: 6px;
+    }
+
+    .game-subtitle {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--leaf-green-dark);
+      margin-bottom: 14px;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .meta-pill {
+      background: #FFFFFF;
+      border: 2px solid #BFDBFE;
+      color: var(--primary-blue-dark);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .form-box {
+      background: #F8FAFC;
+      border-radius: 22px;
+      padding: 22px;
+      border: 2px solid #E2E8F0;
+    }
+
+    .form-title {
+      font-size: 1.25rem;
+      color: var(--primary-blue-dark);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .input-group {
+      margin-bottom: 16px;
+    }
+
+    .input-group label {
+      display: block;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 13px 16px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 14px;
+      border: 3px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--text-main);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+    }
+
+    .class-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .class-option {
+      position: relative;
+    }
+
+    .class-option input {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .class-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px;
+      background: #FFFFFF;
+      border: 3px solid #CBD5E1;
+      border-radius: 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 4px 0 #CBD5E1;
+    }
+
+    .class-option input:checked + .class-card {
+      background: #EFF6FF;
+      border-color: var(--primary-blue);
+      color: var(--primary-blue-dark);
+      box-shadow: 0 4px 0 var(--primary-blue);
+      transform: translateY(-2px);
+    }
+
+    .validation-hint {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #D97706;
+      background: #FEF3C7;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ================= HALAMAN 2: PETUNJUK ================= */
+    .rules-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .rules-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .rule-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #F8FAFC;
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: 2px solid #E2E8F0;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .rule-num {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--primary-blue);
+      color: #FFFFFF;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 0 var(--primary-blue-shadow);
+    }
+
+    /* ================= HALAMAN 3: PENGERJAAN SOAL ================= */
+    .quiz-hud {
+      background: #FFFFFF;
+      border-radius: 22px;
+      padding: 14px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 0 #CBD5E1, 0 10px 20px rgba(15, 23, 42, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border: 3px solid #FFFFFF;
+    }
+
+    .student-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FDE047, #F59E0B);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+    }
+
+    .timer-box {
+      background: #EFF6FF;
+      border: 2px solid #93C5FD;
+      color: var(--primary-blue-dark);
+      padding: 8px 16px;
+      border-radius: 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timer-box.warning {
+      background: #FEF2F2;
+      border-color: #FCA5A5;
+      color: var(--coral-red-dark);
+      animation: pulseGlow 1.5s infinite;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 12px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      padding: 2px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 5%;
+      background: linear-gradient(90deg, #22C55E, #3B82F6);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Area Pertanyaan */
+    .question-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      box-shadow: 0 10px 0 #CBD5E1, 0 18px 36px rgba(15, 23, 42, 0.14);
+      border: 4px solid #FFFFFF;
+      margin-bottom: 16px;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .q-number-pill {
+      background: linear-gradient(135deg, #3B82F6, #1D4ED8);
+      color: #FFFFFF;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      padding: 7px 18px;
+      border-radius: 999px;
+      box-shadow: 0 4px 0 var(--primary-blue-shadow);
+    }
+
+    .q-status-tag {
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: #64748B;
+    }
+
+    .q-status-tag.answered {
+      background: #DCFCE7;
+      color: #15803D;
+    }
+
+    .question-text {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.55;
+      color: #0F172A;
+      margin-bottom: 22px;
+      background: #F8FAFC;
+      padding: 18px 20px;
+      border-radius: 18px;
+      border-left: 6px solid var(--sunny-yellow);
+    }
+
+    /* Pilihan Jawaban */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 13px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #FFFFFF;
+      border: 3px solid #CBD5E1;
+      border-radius: 18px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 5px 0 #CBD5E1;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .option-btn:hover {
+      border-color: #60A5FA;
+      background: #F0F9FF;
+      transform: translateY(-2px);
+    }
+
+    .option-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #CBD5E1;
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #E2E8F0;
+      color: #334155;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn.selected {
+      background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+      border-color: var(--primary-blue);
+      box-shadow: 0 5px 0 var(--primary-blue);
+      color: var(--primary-blue-dark);
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--primary-blue);
+      color: #FFFFFF;
+    }
+
+    /* Navigasi Bawah & Peta Nomor Soal */
+    .quiz-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .nav-map-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 6px 0 #CBD5E1;
+    }
+
+    .nav-map-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .legend-group {
+      display: flex;
+      gap: 12px;
+      font-size: 0.8rem;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 4px;
+      margin-right: 4px;
+    }
+
+    .number-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 8px;
+    }
+
+    .num-pill {
+      aspect-ratio: 1;
+      border-radius: 11px;
+      border: 2px solid #CBD5E1;
+      background: #FFFFFF;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      color: #475569;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 0 #CBD5E1;
+      transition: all 0.12s ease;
+    }
+
+    .num-pill.answered {
+      background: var(--leaf-green);
+      border-color: var(--leaf-green-dark);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 var(--leaf-green-shadow);
+    }
+
+    .num-pill.current {
+      border-color: var(--sunny-yellow-dark);
+      box-shadow: 0 0 0 3px var(--sunny-yellow), 0 3px 0 var(--sunny-yellow-shadow);
+      transform: scale(1.08);
+      font-weight: 700;
+    }
+
+    /* ================= HALAMAN 4: HASIL & PENGHARGAAN ================= */
+    .result-banner {
+      text-align: center;
+      padding: 10px 0 20px;
+    }
+
+    .trophy-wrap {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 12px;
+      background: radial-gradient(circle, #FEF08A 0%, #FACC15 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.6rem;
+      box-shadow: 0 8px 0 #CA8A04, 0 15px 30px rgba(234, 179, 8, 0.4);
+      border: 4px solid #FFFFFF;
+      animation: bobbing 2.5s ease-in-out infinite;
+    }
+
+    .score-display-box {
+      background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%);
+      color: #FFFFFF;
+      border-radius: 24px;
+      padding: 20px;
+      margin: 18px 0;
+      box-shadow: 0 8px 0 #172554;
+      border: 3px solid #60A5FA;
+    }
+
+    .score-big {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 3.6rem;
+      line-height: 1;
+      color: var(--sunny-yellow);
+      text-shadow: 0 4px 0 rgba(0,0,0,0.25);
+    }
+
+    .predikat-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 6px 20px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: var(--primary-blue-dark);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.65rem;
+      display: block;
+    }
+
+    .stat-lbl {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .sync-status-box {
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sync-loading {
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 2px solid #93C5FD;
+    }
+
+    .sync-success {
+      background: #DCFCE7;
+      color: #15803D;
+      border: 2px solid #86EFAC;
+    }
+
+    .sync-error {
+      background: #FEE2E2;
+      color: #B91C1C;
+      border: 2px solid #FCA5A5;
+    }
+
+    .review-section {
+      margin-top: 24px;
+      text-align: left;
+      border-top: 3px dashed #CBD5E1;
+      padding-top: 20px;
+      display: none;
+    }
+
+    .review-item {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+    }
+
+    /* ================= MODAL CUSTOM (PENGGANTI ALERT/CONFIRM) ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 26px;
+      max-width: 440px;
+      width: 100%;
+      padding: 26px;
+      text-align: center;
+      box-shadow: 0 12px 0 #CBD5E1, 0 24px 48px rgba(0, 0, 0, 0.25);
+      border: 4px solid #FFFFFF;
+      animation: popIn 0.25s ease-out;
+    }
+
+    .modal-icon {
+      font-size: 3.2rem;
+      margin-bottom: 10px;
+    }
+
+    .modal-title {
+      font-size: 1.4rem;
+      color: var(--primary-blue-dark);
+      margin-bottom: 8px;
+    }
+
+    .modal-text {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    /* Canvas Confetti */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    /* ================= RESPONSIVE MEDIA QUERIES ================= */
+    @media (max-width: 820px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .game-title {
+        font-size: 1.75rem;
+      }
+      .number-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .card-3d, .question-card {
+        padding: 18px 16px;
+        border-radius: 22px;
+      }
+      .top-bar {
+        padding: 10px 12px;
+      }
+      .school-pill {
+        font-size: 0.75rem;
+        padding: 6px 10px;
+      }
+      .question-text {
+        font-size: 1.08rem;
+        padding: 14px;
+      }
+      .option-btn {
+        padding: 12px 14px;
+        font-size: 0.96rem;
+      }
+      .quiz-footer-nav {
+        flex-wrap: wrap;
+      }
+      .quiz-footer-nav .btn-3d {
+        flex: 1;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .stat-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Canvas Confetti Penghargaan -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Dekorasi Latar Belakang Dunia Literasi -->
+  <div class="bg-decorations" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    
+    <!-- Ilustrasi SVG Buku & Pensil Melayang -->
+    <svg class="floating-item" style="top: 12%; right: 6%; width: 64px;" viewBox="0 0 64 64">
+      <rect x="10" y="12" width="44" height="40" rx="6" fill="#2563EB"/>
+      <rect x="14" y="10" width="38" height="38" rx="4" fill="#FFFFFF"/>
+      <rect x="18" y="16" width="26" height="4" rx="2" fill="#93C5FD"/>
+      <rect x="18" y="24" width="20" height="4" rx="2" fill="#93C5FD"/>
+      <path d="M44 10V26L39 22L34 26V10H44Z" fill="#EF4444"/>
+    </svg>
+
+    <svg class="floating-item" style="bottom: 10%; left: 4%; width: 58px; animation-delay: -2s;" viewBox="0 0 64 64">
+      <polygon points="14,50 22,52 52,22 42,12 12,42" fill="#FACC15"/>
+      <polygon points="42,12 52,22 56,18 46,8" fill="#F87171"/>
+      <polygon points="12,42 22,52 10,54" fill="#FDE68A"/>
+      <polygon points="11,49 15,53 10,54" fill="#1E293B"/>
+    </svg>
+  </div>
+
+  <!-- Top Bar Navigasi & Fullscreen -->
+  <header class="top-bar">
+    <div class="school-pill">
+      <span>🏫</span>
+      <span>SDN PAKUHAJI I • KELAS IV</span>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="btn-sound" class="btn-3d btn-white btn-sm" title="Aktifkan/Matikan Suara">
+        🔊 <span class="hide-mobile">Suara</span>
+      </button>
+      <button type="button" id="btn-fullscreen-top" class="btn-3d btn-yellow btn-sm" onclick="toggleFullscreen()">
+        ⛶ FULLSCREEN
+      </button>
+    </div>
+  </header>
+
+  <!-- Container Utama Aplikasi -->
+  <main class="main-container">
+
+    <!-- =====================================================================
+         HALAMAN 1: PEMBUKA & FORMULIR IDENTITAS SISWA
+         ===================================================================== -->
+    <section id="screen-welcome" class="screen active">
+      <div class="card-3d">
+        <div class="hero-grid">
+          <!-- Kolom Kiri: Ilustrasi 3D Cartoon Karakter & Dunia Literasi -->
+          <div class="hero-illustration">
+            <span class="badge-sas">Sumatif Akhir Semester Ganjil</span>
+            <h1 class="game-title">PETUALANGAN CERDAS<br>BAHASA INDONESIA</h1>
+            <p class="game-subtitle">SDN PAKUHAJI I • TP 2026/2027</p>
+            
+            <!-- Ilustrasi Karakter Anak Sekolah & Perpustakaan Ceria (SVG 3D Style) -->
+            <svg viewBox="0 0 320 210" style="width: 100%; max-width: 270px; margin: 4px auto; display: block;">
+              <defs>
+                <linearGradient id="gradBook" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#3B82F6"/>
+                  <stop offset="100%" stop-color="#1D4ED8"/>
+                </linearGradient>
+                <linearGradient id="gradFace" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FDE68A"/>
+                  <stop offset="100%" stop-color="#FCD34D"/>
+                </linearGradient>
+              </defs>
+              <!-- Papan Tulis Mini di Belakang -->
+              <rect x="45" y="18" width="230" height="125" rx="16" fill="#15803D" stroke="#92400E" stroke-width="8"/>
+              <text x="160" y="52" text-anchor="middle" fill="#FEF08A" font-family="Fredoka, sans-serif" font-size="16" font-weight="bold">AYO MEMBACA! 📚</text>
+              <circle cx="80" cy="48" r="10" fill="#FACC15" opacity="0.8"/>
+              <circle cx="242" cy="48" r="8" fill="#60A5FA" opacity="0.8"/>
+
+              <!-- Karakter Anak Sekolah Lucu -->
+              <!-- Badan Seragam Merah Putih -->
+              <path d="M115 175 C115 142, 205 142, 205 175 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+              <path d="M148 148 L160 175 L172 148 Z" fill="#DC2626"/>
+              <!-- Kepala -->
+              <circle cx="160" cy="108" r="36" fill="url(#gradFace)"/>
+              <!-- Rambut -->
+              <path d="M124 104 C124 68, 196 68, 196 104 C192 84, 168 82, 160 88 C148 80, 130 85, 124 104 Z" fill="#1E293B"/>
+              <!-- Mata & Senyum Ceria -->
+              <circle cx="147" cy="108" r="4.5" fill="#1E293B"/>
+              <circle cx="173" cy="108" r="4.5" fill="#1E293B"/>
+              <circle cx="148.5" cy="106.5" r="1.5" fill="#FFFFFF"/>
+              <circle cx="174.5" cy="106.5" r="1.5" fill="#FFFFFF"/>
+              <circle cx="138" cy="116" r="5" fill="#FCA5A5" opacity="0.7"/>
+              <circle cx="182" cy="116" r="5" fill="#FCA5A5" opacity="0.7"/>
+              <path d="M150 120 Q160 131 170 120" stroke="#991B1B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+
+              <!-- Buku Terbuka di Tangan -->
+              <path d="M98 162 Q130 150 160 165 Q190 150 222 162 L216 196 Q188 184 160 198 Q132 184 104 196 Z" fill="url(#gradBook)"/>
+              <path d="M104 160 Q132 148 160 163 Q188 148 216 160 L212 190 Q186 179 160 192 Q134 179 108 190 Z" fill="#FFFFFF"/>
+              <line x1="160" y1="163" x2="160" y2="192" stroke="#CBD5E1" stroke-width="2"/>
+            </svg>
+
+            <div class="meta-pills">
+              <span class="meta-pill">📝 20 Soal Pilihan Ganda</span>
+              <span class="meta-pill">⏱️ 60 Menit</span>
+              <span class="meta-pill">🏆 Skor Maks 100</span>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Formulir Identitas Siswa -->
+          <div class="form-box">
+            <h2 class="form-title">🎒 Identitas Petualang</h2>
+            
+            <div class="input-group">
+              <label for="input-nama">1. Nama Lengkap Siswa <span style="color:#EF4444">*</span></label>
+              <input 
+                type="text" 
+                id="input-nama" 
+                class="input-field" 
+                placeholder="Ketik nama lengkapmu di sini..." 
+                autocomplete="off"
+                oninput="validateForm()"
+              >
+            </div>
+
+            <div class="input-group">
+              <label>2. Pilih Kelas <span style="color:#EF4444">*</span></label>
+              <div class="class-selector">
+                <label class="class-option">
+                  <input type="radio" name="kelas" value="4A" onchange="validateForm()">
+                  <div class="class-card">🏫 Kelas 4A</div>
+                </label>
+                <label class="class-option">
+                  <input type="radio" name="kelas" value="4B" onchange="validateForm()">
+                  <div class="class-card">🏫 Kelas 4B</div>
+                </label>
+              </div>
+            </div>
+
+            <div id="form-hint" class="validation-hint">
+              <span>💡</span>
+              <span>Isi <strong>Nama Lengkap</strong> dan pilih <strong>Kelas</strong> untuk membuka tombol MULAI.</span>
+            </div>
+
+            <div style="display: grid; gap: 12px;">
+              <button type="button" id="btn-start" class="btn-3d btn-green btn-lg" disabled onclick="goToInstructions()">
+                🚀 MULAI PETUALANGAN
+              </button>
+              <button type="button" class="btn-3d btn-blue btn-sm" onclick="toggleFullscreen()">
+                ⛶ MODE LAYAR PENUH (FULLSCREEN)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         HALAMAN 2: PETUNJUK PERMAINAN
+         ===================================================================== -->
+    <section id="screen-instructions" class="screen">
+      <div class="card-3d" style="max-width: 720px; margin: 0 auto;">
+        <div class="rules-header">
+          <span class="badge-sas">Persiapan Ujian</span>
+          <h2 class="game-title" style="font-size: 1.85rem;">📜 PETUNJUK PERMAINAN</h2>
+          <p style="font-weight: 700; color: var(--text-muted);">
+            Halo, <span id="greet-name" style="color: var(--primary-blue-dark); font-weight: 900;">Siswa</span> (Kelas <span id="greet-class" style="color: var(--leaf-green-dark); font-weight: 900;">4A</span>)! Baca aturan mainnya dulu ya:
+          </p>
+        </div>
+
+        <ul class="rules-list">
+          <li class="rule-item"><span class="rule-num">1</span><span>Bacalah setiap soal dengan teliti sebelum memilih jawaban.</span></li>
+          <li class="rule-item"><span class="rule-num">2</span><span>Pilih satu jawaban yang paling benar (A, B, C, atau D).</span></li>
+          <li class="rule-item"><span class="rule-num">3</span><span>Setiap soal memiliki empat pilihan jawaban yang diacak otomatis.</span></li>
+          <li class="rule-item"><span class="rule-num">4</span><span>Jawaban hanya dapat dipilih satu kali pada setiap soal, tetapi dapat diubah sebelum dikirim.</span></li>
+          <li class="rule-item"><span class="rule-num">5</span><span>Kerjakan seluruh <strong>20 soal</strong> dalam waktu <strong>60 menit</strong>.</span></li>
+          <li class="rule-item"><span class="rule-num">6</span><span>Periksa kembali seluruh jawaban sebelum menekan tombol <strong>KIRIM JAWABAN</strong>.</span></li>
+          <li class="rule-item"><span class="rule-num">7</span><span>Setelah dikirim, jawaban tidak dapat diubah lagi dan nilai otomatis tercatat.</span></li>
+        </ul>
+
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          <button type="button" class="btn-3d btn-white btn-lg" onclick="backToWelcome()">
+            ⬅️ Ubah Nama
+          </button>
+          <button type="button" class="btn-3d btn-green btn-lg" onclick="startQuiz()">
+            🎯 SAYA SIAP, MULAI SOAL!
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         HALAMAN 3: PENGERJAAN SOAL INTERAKTIF
+         ===================================================================== -->
+    <section id="screen-quiz" class="screen">
+      <!-- HUD Atas: Identitas, Timer & Progres -->
+      <div class="quiz-hud">
+        <div class="student-badge">
+          <div class="avatar-circle">🧑‍🎓</div>
+          <div>
+            <div id="hud-name" style="font-weight: 900; font-size: 1rem; color: var(--primary-blue-dark);">NAMA SISWA</div>
+            <div id="hud-class" style="font-size: 0.82rem; font-weight: 800; color: var(--text-muted);">Kelas 4A • SDN Pakuhaji I</div>
+          </div>
+        </div>
+
+        <div id="timer-container" class="timer-box">
+          <span>⏱️</span>
+          <span id="timer-display">60:00</span>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="progress-text">Progres: 0 dari 20 soal dijawab</span>
+            <span id="progress-percent">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progress-bar" class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kartu Soal Aktif -->
+      <div class="question-card">
+        <div class="q-header">
+          <span id="q-number-label" class="q-number-pill">SOAL 1 DARI 20</span>
+          <span id="q-status-badge" class="q-status-tag">Belum Dijawab</span>
+        </div>
+
+        <div id="question-text" class="question-text">
+          Memuat pertanyaan...
+        </div>
+
+        <div id="options-container" class="options-grid">
+          <!-- Tombol A, B, C, D dirender via JavaScript -->
+        </div>
+      </div>
+
+      <!-- Tombol Navigasi Soal -->
+      <div class="quiz-footer-nav">
+        <button type="button" id="btn-prev" class="btn-3d btn-white btn-lg" onclick="prevQuestion()">
+          ⬅️ SEBELUMNYA
+        </button>
+
+        <button type="button" id="btn-next" class="btn-3d btn-blue btn-lg" onclick="nextQuestion()">
+          SELANJUTNYA ➡️
+        </button>
+
+        <button type="button" id="btn-submit" class="btn-3d btn-green btn-lg" style="display: none;" onclick="confirmSubmitQuiz()">
+          ✅ KIRIM JAWABAN
+        </button>
+      </div>
+
+      <!-- Peta Nomor Soal (Sudah Dijawab vs Belum Dijawab) -->
+      <div class="nav-map-card">
+        <div class="nav-map-header">
+          <span>🗺️ Peta Nomor Soal (Klik nomor untuk melompat)</span>
+          <div class="legend-group">
+            <span><i class="legend-dot" style="background: var(--leaf-green);"></i>Sudah</span>
+            <span><i class="legend-dot" style="background: #FFFFFF; border: 1px solid #94A3B8;"></i>Belum</span>
+          </div>
+        </div>
+        <div id="number-grid" class="number-grid">
+          <!-- Nomor 1 - 20 dirender via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         HALAMAN 4: HASIL AKHIR & SERTIFIKAT PENGHARGAAN
+         ===================================================================== -->
+    <section id="screen-result" class="screen">
+      <div class="card-3d" style="max-width: 740px; margin: 0 auto; text-align: center;">
+        <div class="result-banner">
+          <div class="trophy-wrap" id="result-trophy">🏆</div>
+          <h2 class="game-title" style="font-size: 2rem;">SELAMAT! 🎉</h2>
+          <p id="result-motivation" style="font-size: 1.05rem; font-weight: 800; color: var(--text-muted); margin-top: 4px;">
+            Kamu telah menyelesaikan Petualangan Cerdas Bahasa Indonesia!
+          </p>
+        </div>
+
+        <!-- Identitas & Nilai Utama -->
+        <div style="background: #F8FAFC; border-radius: 18px; padding: 14px; border: 2px solid #E2E8F0; margin-bottom: 12px;">
+          <div style="font-size: 1.15rem; font-weight: 900; color: var(--primary-blue-dark);" id="res-name">NAMA SISWA</div>
+          <div style="font-size: 0.92rem; font-weight: 800; color: var(--text-muted);" id="res-class">Kelas 4A • SDN PAKUHAJI I</div>
+        </div>
+
+        <div class="score-display-box">
+          <div style="font-size: 0.9rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; opacity: 0.9;">NILAI AKHIR KAMU</div>
+          <div class="score-big" id="res-score">100</div>
+          <div class="predikat-badge" id="res-predikat">SANGAT BAIK</div>
+        </div>
+
+        <!-- Rincian Jawaban -->
+        <div class="stats-grid">
+          <div class="stat-card" style="border-color: #86EFAC; background: #F0FDF4;">
+            <span class="stat-val" style="color: #16A34A;" id="res-benar">0</span>
+            <span class="stat-lbl">✅ Jawaban Benar</span>
+          </div>
+          <div class="stat-card" style="border-color: #FCA5A5; background: #FEF2F2;">
+            <span class="stat-val" style="color: #DC2626;" id="res-salah">0</span>
+            <span class="stat-lbl">❌ Jawaban Salah</span>
+          </div>
+          <div class="stat-card" style="border-color: #CBD5E1; background: #F8FAFC;">
+            <span class="stat-val" style="color: #475569;" id="res-kosong">0</span>
+            <span class="stat-lbl">⚪ Tidak Dijawab</span>
+          </div>
+        </div>
+
+        <!-- Status Pengiriman ke Google Spreadsheet -->
+        <div id="sync-status" class="sync-status-box sync-loading">
+          <span>⏳</span>
+          <span>Sedang mengirim hasil ke Google Spreadsheet Guru...</span>
+        </div>
+
+        <div id="retry-container" style="display: none; margin-bottom: 18px;">
+          <button type="button" id="btn-retry-send" class="btn-3d btn-red btn-sm" onclick="sendDataToSpreadsheet()">
+            🔄 COBA KIRIM KEMBALI
+          </button>
+        </div>
+
+        <!-- Tombol Navigasi Akhir -->
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          <button type="button" id="btn-toggle-review" class="btn-3d btn-blue btn-lg" onclick="toggleReviewSection()">
+            📋 LIHAT HASIL JAWABAN
+          </button>
+          <button type="button" class="btn-3d btn-yellow btn-lg" onclick="resetToHome()">
+            🏠 KEMBALI KE HALAMAN AWAL
+          </button>
+        </div>
+
+        <!-- Bagian Rincian Hasil Jawaban Siswa (Muncul saat klik LIHAT HASIL) -->
+        <div id="review-section" class="review-section">
+          <h3 style="color: var(--primary-blue-dark); margin-bottom: 12px;">📝 Ringkasan Jawaban Kamu:</h3>
+          <div id="review-list"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       CUSTOM MODAL DIALOG (UNTUK PERINGATAN & KONFIRMASI KIRIM)
+       ===================================================================== -->
+  <div id="custom-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div id="modal-icon" class="modal-icon">🤔</div>
+      <h3 id="modal-title" class="modal-title">Konfirmasi</h3>
+      <p id="modal-text" class="modal-text">Pesan konfirmasi di sini.</p>
+      <div id="modal-actions" class="modal-actions">
+        <!-- Tombol diisi secara dinamis -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. BANK SOAL RESMI SUMATIF AKHIR SEMESTER GANJIL
+     *    BAHASA INDONESIA KELAS IV - SDN PAKUHAJI I (TP 2026/2027)
+     * =========================================================================
+     */
+    const BANK_SOAL_ASLI = [
+      {
+        id: 1,
+        pertanyaan: 'Kalimat berikut yang merupakan contoh kalimat transitif adalah ...',
+        pilihan: [
+          { teks: 'Adik menangis tersedu-sedu.', benar: false },
+          { teks: 'Ibu memasak sayur bayam di dapur.', benar: true },
+          { teks: 'Burung-burung terbang ke arah selatan.', benar: false },
+          { teks: 'Kakak sedang tidur siang.', benar: false }
+        ]
+      },
+      {
+        id: 2,
+        pertanyaan: 'Murid kelas 4 sedang membaca buku di perpustakaan. Kalimat tersebut termasuk jenis kalimat ...',
+        pilihan: [
+          { teks: 'Intransitif', benar: false },
+          { teks: 'Pasif', benar: false },
+          { teks: 'Transitif', benar: true },
+          { teks: 'Tanya', benar: false }
+        ]
+      },
+      {
+        id: 3,
+        pertanyaan: 'Perhatikan kalimat: "Rani berlari kencang." Kata kerja dalam kalimat tersebut termasuk kata kerja ...',
+        pilihan: [
+          { teks: 'Transitif', benar: false },
+          { teks: 'Intransitif', benar: true },
+          { teks: 'Majemuk', benar: false },
+          { teks: 'Berimbuhan me-', benar: false }
+        ]
+      },
+      {
+        id: 4,
+        pertanyaan: 'Penulisan tanda baca yang benar pada kalimat perintah adalah ...',
+        pilihan: [
+          { teks: 'Tolong ambilkan buku itu!', benar: true },
+          { teks: 'Tolong ambilkan buku itu?', benar: false },
+          { teks: 'Tolong ambilkan buku itu.', benar: false },
+          { teks: 'Tolong ambilkan buku itu,', benar: false }
+        ]
+      },
+      {
+        id: 5,
+        pertanyaan: 'Teks yang menceritakan suatu peristiwa atau rangkaian kejadian secara berurutan disebut teks ...',
+        pilihan: [
+          { teks: 'Deskripsi', benar: false },
+          { teks: 'Prosedur', benar: false },
+          { teks: 'Narasi', benar: true },
+          { teks: 'Eksplanasi', benar: false }
+        ]
+      },
+      {
+        id: 6,
+        pertanyaan: 'Gagasan utama yang menjadi dasar pengembangan sebuah paragraf disebut ...',
+        pilihan: [
+          { teks: 'Ide pokok', benar: true },
+          { teks: 'Kalimat penjelas', benar: false },
+          { teks: 'Judul', benar: false },
+          { teks: 'Simpulan', benar: false }
+        ]
+      },
+      {
+        id: 7,
+        pertanyaan: 'Kata dasar "sapu" jika diberi awalan "me-" akan berubah menjadi ...',
+        pilihan: [
+          { teks: 'Mesapu', benar: false },
+          { teks: 'Mensapu', benar: false },
+          { teks: 'Menyapu', benar: true },
+          { teks: 'Memysapu', benar: false }
+        ]
+      },
+      {
+        id: 8,
+        pertanyaan: 'Kakak menyiram bunga ... adik menyapu halaman. Kata hubung yang tepat untuk melengkapi kalimat majemuk setara tersebut adalah ...',
+        pilihan: [
+          { teks: 'tetapi', benar: false },
+          { teks: 'sedangkan', benar: true },
+          { teks: 'atau', benar: false },
+          { teks: 'karena', benar: false }
+        ]
+      },
+      {
+        id: 9,
+        pertanyaan: 'Kata "bisa" yang berarti "racun ular" dan "bisa" yang berarti "dapat melakukan sesuatu" adalah contoh dari ...',
+        pilihan: [
+          { teks: 'Sinonim', benar: false },
+          { teks: 'Antonim', benar: false },
+          { teks: 'Homonim', benar: true },
+          { teks: 'Akronim', benar: false }
+        ]
+      },
+      {
+        id: 10,
+        pertanyaan: 'Ayah sedang membaca koran, lalu Ibu datang membawakan teh manis. Kalimat tersebut merupakan contoh kalimat ...',
+        pilihan: [
+          { teks: 'Tunggal', benar: false },
+          { teks: 'Perintah', benar: false },
+          { teks: 'Majemuk', benar: true },
+          { teks: 'Tanya', benar: false }
+        ]
+      },
+      {
+        id: 11,
+        pertanyaan: 'Rambu lalu lintas dengan gambar orang menyeberang jalan berfungsi sebagai ...',
+        pilihan: [
+          { teks: 'Larangan', benar: false },
+          { teks: 'Perintah', benar: false },
+          { teks: 'Peringatan', benar: true },
+          { teks: 'Petunjuk tempat', benar: false }
+        ]
+      },
+      {
+        id: 12,
+        pertanyaan: 'Kata dasar "layar" jika diberi awalan "ber-" menjadi ...',
+        pilihan: [
+          { teks: 'Belayar', benar: false },
+          { teks: 'Berlayar', benar: true },
+          { teks: 'Ber-layar', benar: false },
+          { teks: 'Berayun', benar: false }
+        ]
+      },
+      {
+        id: 13,
+        pertanyaan: 'Alat transportasi berikut yang digunakan di wilayah perairan adalah ...',
+        pilihan: [
+          { teks: 'Kereta api', benar: false },
+          { teks: 'Helikopter', benar: false },
+          { teks: 'Kapal feri', benar: true },
+          { teks: 'Delman', benar: false }
+        ]
+      },
+      {
+        id: 14,
+        pertanyaan: 'Murid harus berhati-hati saat menyeberang jalan. Kata "berhati-hati" memiliki makna ...',
+        pilihan: [
+          { teks: 'Sangat senang', benar: false },
+          { teks: 'Cepat-cepat', benar: false },
+          { teks: 'Waspada', benar: true },
+          { teks: 'Berhenti', benar: false }
+        ]
+      },
+      {
+        id: 15,
+        pertanyaan: 'Rambu dengan lingkaran merah dan garis putih horizontal di tengahnya berarti ...',
+        pilihan: [
+          { teks: 'Dilarang masuk', benar: true },
+          { teks: 'Dilarang parkir', benar: false },
+          { teks: 'Dilarang berhenti', benar: false },
+          { teks: 'Jalan satu arah', benar: false }
+        ]
+      },
+      {
+        id: 16,
+        pertanyaan: 'Orang yang memberikan informasi dalam kegiatan wawancara disebut ...',
+        pilihan: [
+          { teks: 'Pewawancara', benar: false },
+          { teks: 'Narasumber', benar: true },
+          { teks: 'Moderator', benar: false },
+          { teks: 'Narator', benar: false }
+        ]
+      },
+      {
+        id: 17,
+        pertanyaan: 'Langkah pertama yang harus dilakukan sebelum melakukan wawancara adalah ...',
+        pilihan: [
+          { teks: 'Menulis laporan', benar: false },
+          { teks: 'Menentukan topik dan narasumber', benar: true },
+          { teks: 'Mengolah data', benar: false },
+          { teks: 'Mempublikasikan hasil', benar: false }
+        ]
+      },
+      {
+        id: 18,
+        pertanyaan: 'Pertanyaan yang tepat diajukan kepada seorang atlet pencak silat dalam wawancara adalah ...',
+        pilihan: [
+          { teks: 'Berapa harga seragam yang Bapak pakai?', benar: false },
+          { teks: 'Bagaimana perasaan Bapak saat berhasil memenangkan pertandingan?', benar: true },
+          { teks: 'Di mana Bapak membeli sepatu lari?', benar: false },
+          { teks: 'Jam berapa sekarang, Pak?', benar: false }
+        ]
+      },
+      {
+        id: 19,
+        pertanyaan: 'Paragraf yang ide pokoknya terletak di awal paragraf disebut paragraf ...',
+        pilihan: [
+          { teks: 'Deduktif', benar: true },
+          { teks: 'Induktif', benar: false },
+          { teks: 'Campuran', benar: false },
+          { teks: 'Naratif', benar: false }
+        ]
+      },
+      {
+        id: 20,
+        pertanyaan: 'Mengapa kita perlu menyiapkan daftar pertanyaan sebelum wawancara?',
+        pilihan: [
+          { teks: 'Agar narasumber merasa takut.', benar: false },
+          { teks: 'Agar pembicaraan tidak keluar dari topik.', benar: true },
+          { teks: 'Agar waktu wawancara menjadi sangat lama.', benar: false },
+          { teks: 'Agar kita terlihat hebat di depan narasumber.', benar: false }
+        ]
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 2. STATE APLIKASI & KONFIGURASI SESI
+     * =========================================================================
+     */
+    const TOTAL_TIME_SECONDS = 60 * 60; // 60 Menit
+    const HURUF_PILIHAN = ['A', 'B', 'C', 'D'];
+    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyuYG7w0Kucafuvqd9dHMn9wlypdRIdJwjhVEqVZjiRm-YbppgO4JV7W8yFZK9ZkmJV/exec';
+
+    let state = {
+      nama: '',
+      kelas: '',
+      questions: [],
+      currentIndex: 0,
+      answers: {},       // Menyimpan index pilihan yang dipilih per nomor soal (0..N-1)
+      timeLeft: TOTAL_TIME_SECONDS,
+      timerInterval: null,
+      startTime: null,
+      endTime: null,
+      isSubmitted: false,
+      isSending: false,
+      submissionId: '',
+      soundEnabled: true,
+      resultSummary: null
+    };
+
+    /**
+     * =========================================================================
+     * 3. EFEK SUARA INTERAKTIF (WEB AUDIO API - TANPA FILE EKSTERNAL)
+     * =========================================================================
+     */
+    const AudioEngine = {
+      ctx: null,
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      },
+      playTone(freq, type, duration, delay = 0, vol = 0.15) {
+        if (!state.soundEnabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+          gain.gain.setValueAtTime(vol, this.ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(this.ctx.currentTime + delay);
+          osc.stop(this.ctx.currentTime + delay + duration);
+        } catch (e) { /* Abaikan jika browser memblokir audio */ }
+      },
+      click() {
+        this.playTone(520, 'sine', 0.08, 0, 0.12);
+      },
+      select() {
+        this.playTone(587.33, 'triangle', 0.1, 0, 0.15);
+        this.playTone(880, 'sine', 0.14, 0.06, 0.12);
+      },
+      correct() {
+        this.playTone(523.25, 'triangle', 0.12, 0, 0.18);
+        this.playTone(659.25, 'triangle', 0.12, 0.1, 0.18);
+        this.playTone(783.99, 'triangle', 0.2, 0.2, 0.2);
+      },
+      wrong() {
+        this.playTone(300, 'sawtooth', 0.18, 0, 0.12);
+        this.playTone(240, 'sawtooth', 0.25, 0.14, 0.12);
+      },
+      finish() {
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach((n, idx) => {
+          this.playTone(n, 'triangle', 0.22, idx * 0.11, 0.2);
+        });
+      }
+    };
+
+    document.getElementById('btn-sound').addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      const btn = document.getElementById('btn-sound');
+      btn.innerHTML = state.soundEnabled ? '🔊 <span class="hide-mobile">Suara</span>' : '🔇 <span class="hide-mobile">Diam</span>';
+      if (state.soundEnabled) AudioEngine.click();
+    });
+
+    /**
+     * =========================================================================
+     * 4. FITUR FULLSCREEN API
+     * =========================================================================
+     */
+    function toggleFullscreen() {
+      AudioEngine.click();
+      const docEl = document.documentElement;
+      const isFs = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
+
+      if (!isFs) {
+        const reqFs = docEl.requestFullscreen || docEl.webkitRequestFullscreen || docEl.msRequestFullscreen;
+        if (reqFs) {
+          reqFs.call(docEl).catch(() => {
+            showModal('ℹ️', 'Mode Layar Penuh', 'Browser atau perangkatmu membatasi mode layar penuh otomatis. Kamu tetap bisa bermain dengan nyaman!');
+          });
+        } else {
+          showModal('ℹ️', 'Tidak Didukung', 'Browser pada perangkat ini tidak mendukung fitur Fullscreen otomatis.');
+        }
+      } else {
+        const exitFs = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+        if (exitFs) exitFs.call(document);
+      }
+    }
+
+    function updateFullscreenButtonLabel() {
+      const isFs = document.fullscreenElement || document.webkitFullscreenElement;
+      const topBtn = document.getElementById('btn-fullscreen-top');
+      if (topBtn) {
+        topBtn.innerHTML = isFs ? '↙ KELUAR FULLSCREEN' : '⛶ FULLSCREEN';
+      }
+    }
+    document.addEventListener('fullscreenchange', updateFullscreenButtonLabel);
+    document.addEventListener('webkitfullscreenchange', updateFullscreenButtonLabel);
+
+    /**
+     * =========================================================================
+     * 5. ALGORITMA PENGACAKAN FISHER-YATES (SOAL & PILIHAN JAWABAN)
+     * =========================================================================
+     */
+    function fisherYatesShuffle(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function prepareRandomizedQuestions() {
+      // 1. Acak urutan 20 soal
+      const shuffledQuestions = fisherYatesShuffle(BANK_SOAL_ASLI);
+      
+      // 2. Acak urutan pilihan A, B, C, D pada setiap soal tanpa merusak kunci jawaban
+      return shuffledQuestions.map((soal) => {
+        const shuffledOptions = fisherYatesShuffle(soal.pilihan);
+        return {
+          id: soal.id,
+          pertanyaan: soal.pertanyaan,
+          pilihan: shuffledOptions
+        };
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 6. NAVIGASI ANTAR HALAMAN & VALIDASI FORM
+     * =========================================================================
+     */
+    function switchScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(screenId);
+      if (target) target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function validateForm() {
+      const namaVal = document.getElementById('input-nama').value.trim();
+      const kelasRadio = document.querySelector('input[name="kelas"]:checked');
+      const btnStart = document.getElementById('btn-start');
+      const hint = document.getElementById('form-hint');
+
+      if (namaVal.length >= 2 && kelasRadio) {
+        btnStart.disabled = false;
+        hint.style.background = '#DCFCE7';
+        hint.style.color = '#15803D';
+        hint.innerHTML = '<span>✅</span><span>Data lengkap! Klik tombol <strong>MULAI PETUALANGAN</strong> di bawah.</span>';
+      } else {
+        btnStart.disabled = true;
+        hint.style.background = '#FEF3C7';
+        hint.style.color = '#D97706';
+        hint.innerHTML = '<span>💡</span><span>Isi <strong>Nama Lengkap</strong> dan pilih <strong>Kelas</strong> untuk membuka tombol MULAI.</span>';
+      }
+    }
+
+    function goToInstructions() {
+      const namaVal = document.getElementById('input-nama').value.trim();
+      const kelasRadio = document.querySelector('input[name="kelas"]:checked');
+      if (!namaVal || !kelasRadio) return;
+
+      AudioEngine.click();
+      state.nama = namaVal;
+      state.kelas = kelasRadio.value;
+
+      document.getElementById('greet-name').textContent = state.nama.toUpperCase();
+      document.getElementById('greet-class').textContent = state.kelas;
+      switchScreen('screen-instructions');
+    }
+
+    function backToWelcome() {
+      AudioEngine.click();
+      switchScreen('screen-welcome');
+    }
+
+    /**
+     * =========================================================================
+     * 7. LOGIKA PENGERJAAN SOAL, TIMER & NAVIGASI NOMOR
+     * =========================================================================
+     */
+    function startQuiz() {
+      AudioEngine.select();
+      
+      // Siapkan soal acak (hanya diacak saat memulai permainan baru)
+      state.questions = prepareRandomizedQuestions();
+      state.currentIndex = 0;
+      state.answers = {};
+      state.timeLeft = TOTAL_TIME_SECONDS;
+      state.startTime = Date.now();
+      state.isSubmitted = false;
+      state.isSending = false;
+      state.submissionId = 'SAS-' + Date.now().toString(36).toUpperCase() + '-' + Math.floor(100 + Math.random() * 900);
+
+      // Update HUD
+      document.getElementById('hud-name').textContent = state.nama.toUpperCase();
+      document.getElementById('hud-class').textContent = `Kelas ${state.kelas} • SDN Pakuhaji I`;
+
+      // Mulai Timer 60 Menit
+      startTimer();
+      renderNumberGrid();
+      renderQuestion();
+      switchScreen('screen-quiz');
+    }
+
+    function startTimer() {
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      updateTimerDisplay();
+
+      state.timerInterval = setInterval(() => {
+        state.timeLeft--;
+        updateTimerDisplay();
+
+        if (state.timeLeft <= 0) {
+          clearInterval(state.timerInterval);
+          showModal('⏰', 'Waktu Habis!', 'Waktu pengerjaan 60 menit telah selesai. Jawabanmu akan dikirim otomatis sekarang.', [
+            { text: 'Lihat Nilai Saya', class: 'btn-green', action: () => { closeModal(); finalizeAndSubmitQuiz(); } }
+          ]);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(Math.max(0, state.timeLeft) / 60);
+      const secs = Math.max(0, state.timeLeft) % 60;
+      const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      document.getElementById('timer-display').textContent = formatted;
+
+      const timerBox = document.getElementById('timer-container');
+      if (state.timeLeft <= 300) { // 5 menit terakhir berkedip merah
+        timerBox.classList.add('warning');
+      } else {
+        timerBox.classList.remove('warning');
+      }
+    }
+
+    function renderQuestion() {
+      const q = state.questions[state.currentIndex];
+      const total = state.questions.length;
+      const selectedOptIdx = state.answers[state.currentIndex];
+
+      // Label Nomor & Status Soal
+      document.getElementById('q-number-label').textContent = `SOAL ${state.currentIndex + 1} DARI ${total}`;
+      const statusBadge = document.getElementById('q-status-badge');
+      if (selectedOptIdx !== undefined) {
+        statusBadge.textContent = `✅ Terjawab (${HURUF_PILIHAN[selectedOptIdx]})`;
+        statusBadge.classList.add('answered');
+      } else {
+        statusBadge.textContent = '⚪ Belum Dijawab';
+        statusBadge.classList.remove('answered');
+      }
+
+      // Teks Pertanyaan
+      document.getElementById('question-text').textContent = q.pertanyaan;
+
+      // Render 4 Pilihan Jawaban
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+
+      q.pilihan.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn' + (selectedOptIdx === idx ? ' selected' : '');
+        btn.onclick = () => selectAnswer(idx);
+
+        btn.innerHTML = `
+          <span class="option-letter">${HURUF_PILIHAN[idx]}</span>
+          <span>${opt.teks}</span>
+        `;
+        optionsContainer.appendChild(btn);
+      });
+
+      // Atur tombol Sebelumnya, Selanjutnya, dan Kirim Jawaban
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const btnSubmit = document.getElementById('btn-submit');
+
+      btnPrev.disabled = (state.currentIndex === 0);
+
+      if (state.currentIndex === total - 1) {
+        btnNext.style.display = 'none';
+        btnSubmit.style.display = 'inline-flex';
+      } else {
+        btnNext.style.display = 'inline-flex';
+        btnSubmit.style.display = 'none';
+      }
+
+      updateProgressAndMap();
+    }
+
+    function selectAnswer(optionIndex) {
+      if (state.isSubmitted) return;
+      AudioEngine.select();
+      state.answers[state.currentIndex] = optionIndex;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        AudioEngine.click();
+        state.currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < state.questions.length - 1) {
+        AudioEngine.click();
+        state.currentIndex++;
+        renderQuestion();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      AudioEngine.click();
+      state.currentIndex = idx;
+      renderQuestion();
+    }
+
+    function renderNumberGrid() {
+      const grid = document.getElementById('number-grid');
+      grid.innerHTML = '';
+      state.questions.forEach((_, idx) => {
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'num-pill';
+        pill.id = `num-pill-${idx}`;
+        pill.textContent = idx + 1;
+        pill.onclick = () => jumpToQuestion(idx);
+        grid.appendChild(pill);
+      });
+    }
+
+    function updateProgressAndMap() {
+      const total = state.questions.length;
+      const answeredCount = Object.keys(state.answers).length;
+      const percent = Math.round((answeredCount / total) * 100);
+
+      document.getElementById('progress-text').textContent = `Progres: ${answeredCount} dari ${total} soal dijawab`;
+      document.getElementById('progress-percent').textContent = `${percent}%`;
+      document.getElementById('progress-bar').style.width = `${Math.max(5, percent)}%`;
+
+      // Update status warna peta nomor
+      for (let i = 0; i < total; i++) {
+        const pill = document.getElementById(`num-pill-${i}`);
+        if (!pill) continue;
+        pill.classList.toggle('answered', state.answers[i] !== undefined);
+        pill.classList.toggle('current', i === state.currentIndex);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 8. KONFIRMASI PENGIRIMAN & PENILAIAN OTOMATIS
+     * =========================================================================
+     */
+    function confirmSubmitQuiz() {
+      if (state.isSubmitted) return;
+      AudioEngine.click();
+
+      const total = state.questions.length;
+      const answeredCount = Object.keys(state.answers).length;
+      const unansweredCount = total - answeredCount;
+
+      if (unansweredCount > 0) {
+        // Cari nomor soal pertama yang belum dijawab
+        let firstUnanswered = [];
+        for (let i = 0; i < total; i++) {
+          if (state.answers[i] === undefined) firstUnanswered.push(i + 1);
+        }
+
+        showModal(
+          '⚠️',
+          'Masih Ada Soal Belum Dijawab!',
+          `Kamu belum menjawab ${unansweredCount} soal (Nomor: ${firstUnanswered.join(', ')}). Apakah kamu ingin kembali melengkapinya atau tetap mengirim jawaban?`,
+          [
+            { text: '🔍 Lengkapi Soal', class: 'btn-blue', action: () => { closeModal(); jumpToQuestion(firstUnanswered[0] - 1); } },
+            { text: '✅ Tetap Kirim', class: 'btn-green', action: () => { closeModal(); finalizeAndSubmitQuiz(); } }
+          ]
+        );
+      } else {
+        showModal(
+          '🚀',
+          'Kirim Jawaban Sekarang?',
+          'Semua 20 soal sudah kamu jawab dengan lengkap! Setelah dikirim, jawaban tidak dapat diubah lagi.',
+          [
+            { text: 'Periksa Lagi', class: 'btn-white', action: () => closeModal() },
+            { text: '✅ Ya, Kirim!', class: 'btn-green', action: () => { closeModal(); finalizeAndSubmitQuiz(); } }
+          ]
+        );
+      }
+    }
+
+    function finalizeAndSubmitQuiz() {
+      if (state.isSubmitted) return;
+      state.isSubmitted = true;
+      state.endTime = Date.now();
+      if (state.timerInterval) clearInterval(state.timerInterval);
+
+      AudioEngine.finish();
+
+      // Hitung Durasi Pengerjaan
+      const elapsedSec = Math.max(1, Math.round((state.endTime - state.startTime) / 1000));
+      const durasiMenit = Math.floor(elapsedSec / 60);
+      const durasiDetik = elapsedSec % 60;
+      const durasiTeks = `${durasiMenit} menit ${durasiDetik} detik`;
+
+      // Hitung Skor & Analisis per Nomor Soal Asli (1..20)
+      let benar = 0;
+      let salah = 0;
+      let kosong = 0;
+      const detailJawaban = {};
+      const reviewItems = [];
+
+      state.questions.forEach((q, idx) => {
+        const chosenIdx = state.answers[idx];
+        if (chosenIdx === undefined) {
+          kosong++;
+          detailJawaban[q.id] = 'KOSONG';
+          reviewItems.push({
+            noTampil: idx + 1,
+            pertanyaan: q.pertanyaan,
+            jawabanSiswa: 'Tidak dijawab',
+            status: 'kosong'
+          });
+        } else {
+          const chosenObj = q.pilihan[chosenIdx];
+          const huruf = HURUF_PILIHAN[chosenIdx];
+          detailJawaban[q.id] = `${huruf} (${chosenObj.teks})`;
+
+          if (chosenObj.benar) {
+            benar++;
+            reviewItems.push({
+              noTampil: idx + 1,
+              pertanyaan: q.pertanyaan,
+              jawabanSiswa: `${huruf}. ${chosenObj.teks}`,
+              status: 'benar'
+            });
+          } else {
+            salah++;
+            reviewItems.push({
+              noTampil: idx + 1,
+              pertanyaan: q.pertanyaan,
+              jawabanSiswa: `${huruf}. ${chosenObj.teks}`,
+              status: 'salah'
+            });
+          }
+        }
+      });
+
+      const nilaiAkhir = Math.round((benar / 20) * 100);
+      let predikat = 'PERLU BIMBINGAN';
+      let motivasi = 'Tetap semangat belajar dan terus berlatih membaca ya!';
+      let trofi = '🌟';
+
+      if (nilaiAkhir >= 90) {
+        predikat = 'SANGAT BAIK';
+        motivasi = 'Luar biasa! Kamu adalah Juara Literasi SDN Pakuhaji I!';
+        trofi = '🏆';
+      } else if (nilaiAkhir >= 80) {
+        predikat = 'BAIK';
+        motivasi = 'Hebat sekali! Pertahankan semangat belajarmu!';
+        trofi = '🥇';
+      } else if (nilaiAkhir >= 70) {
+        predikat = 'CUKUP';
+        motivasi = 'Bagus! Terus berlatih agar hasilmu semakin maksimal!';
+        trofi = '🎖️';
+      }
+
+      state.resultSummary = {
+        submissionId: state.submissionId,
+        nama: state.nama,
+        kelas: state.kelas,
+        benar: benar,
+        salah: salah,
+        kosong: kosong,
+        nilai: nilaiAkhir,
+        predikat: predikat,
+        durasi: durasiTeks,
+        detailJawaban: detailJawaban
+      };
+
+      // Tampilkan ke Halaman Hasil
+      document.getElementById('result-trophy').textContent = trofi;
+      document.getElementById('result-motivation').textContent = motivasi;
+      document.getElementById('res-name').textContent = state.nama.toUpperCase();
+      document.getElementById('res-class').textContent = `Kelas ${state.kelas} • SDN PAKUHAJI I`;
+      document.getElementById('res-score').textContent = nilaiAkhir;
+      document.getElementById('res-predikat').textContent = predikat;
+      document.getElementById('res-benar').textContent = benar;
+      document.getElementById('res-salah').textContent = salah;
+      document.getElementById('res-kosong').textContent = kosong;
+
+      // Render Daftar Ringkasan Hasil
+      const reviewList = document.getElementById('review-list');
+      reviewList.innerHTML = reviewItems.map(item => {
+        const badge = item.status === 'benar'
+          ? '<span style="color:#16A34A; font-weight:900;">✅ Benar</span>'
+          : (item.status === 'salah'
+              ? '<span style="color:#DC2626; font-weight:900;">❌ Salah</span>'
+              : '<span style="color:#64748B; font-weight:900;">⚪ Kosong</span>');
+
+        return `
+          <div class="review-item">
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+              <strong>Soal ${item.noTampil}</strong>
+              ${badge}
+            </div>
+            <div style="color:#334155; margin-bottom:4px;">${item.pertanyaan}</div>
+            <div style="font-size:0.85rem; color:#1D4ED8; font-weight:800;">Jawabanmu: ${item.jawabanSiswa}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('review-section').style.display = 'none';
+      switchScreen('screen-result');
+      launchConfetti();
+
+      // Kirim otomatis ke Google Spreadsheet
+      sendDataToSpreadsheet();
+    }
+
+    /**
+     * =========================================================================
+     * 9. INTEGRASI PENGIRIMAN OTOMATIS KE GOOGLE SPREADSHEET
+     * =========================================================================
+     */
+    function sendDataToSpreadsheet() {
+      if (state.isSending || !state.resultSummary) return;
+      state.isSending = true;
+
+      const syncBox = document.getElementById('sync-status');
+      const retryBox = document.getElementById('retry-container');
+      retryBox.style.display = 'none';
+
+      syncBox.className = 'sync-status-box sync-loading';
+      syncBox.innerHTML = '<span>⏳</span><span>Sedang mengirim hasil ke Google Spreadsheet Guru...</span>';
+
+      // 1. Jika berjalan di dalam Google Apps Script Web App (google.script.run)
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler((res) => {
+            state.isSending = false;
+            if (res && res.status === 'success') {
+              syncBox.className = 'sync-status-box sync-success';
+              syncBox.innerHTML = `<span>✅</span><span>BERHASIL DIKIRIM! Nilai tersimpan di Google Spreadsheet (${res.timestamp || 'Tercatat'}).</span>`;
+            } else {
+              syncBox.className = 'sync-status-box sync-error';
+              syncBox.innerHTML = `<span>❌</span><span>Gagal menyimpan: ${(res && res.message) || 'Terjadi kesalahan server.'}</span>`;
+              retryBox.style.display = 'block';
+            }
+          })
+          .withFailureHandler((err) => {
+            state.isSending = false;
+            syncBox.className = 'sync-status-box sync-error';
+            syncBox.innerHTML = `<span>❌</span><span>Koneksi gagal: ${err.message || 'Periksa jaringan internetmu.'}</span>`;
+            retryBox.style.display = 'block';
+          })
+          .submitResult(state.resultSummary);
+      } else {
+        // 2. Fallback: Kirim melalui HTTP POST (fetch) ke WEB_APP_URL jika dibuka di luar iframe Apps Script
+        fetch(WEB_APP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(state.resultSummary)
+        })
+        .then(() => {
+          state.isSending = false;
+          syncBox.className = 'sync-status-box sync-success';
+          syncBox.innerHTML = '<span>✅</span><span>BERHASIL DIKIRIM! Data ujian telah diteruskan ke server Google Spreadsheet.</span>';
+        })
+        .catch(() => {
+          state.isSending = false;
+          syncBox.className = 'sync-status-box sync-error';
+          syncBox.innerHTML = '<span>❌</span><span>Gagal mengirim data. Pastikan koneksi internet aktif.</span>';
+          retryBox.style.display = 'block';
+        });
+      }
+    }
+
+    function toggleReviewSection() {
+      AudioEngine.click();
+      const sec = document.getElementById('review-section');
+      const btn = document.getElementById('btn-toggle-review');
+      if (sec.style.display === 'none' || sec.style.display === '') {
+        sec.style.display = 'block';
+        btn.innerHTML = '🔼 SEMBUNYIKAN HASIL';
+      } else {
+        sec.style.display = 'none';
+        btn.innerHTML = '📋 LIHAT HASIL JAWABAN';
+      }
+    }
+
+    function resetToHome() {
+      AudioEngine.click();
+      // Reset formulir agar siswa berikutnya bisa memulai sesi baru dari awal
+      document.getElementById('input-nama').value = '';
+      document.querySelectorAll('input[name="kelas"]').forEach(r => r.checked = false);
+      validateForm();
+      switchScreen('screen-welcome');
+    }
+
+    /**
+     * =========================================================================
+     * 10. CUSTOM MODAL DIALOG & ANIMASI CONFETTI PENGHARGAAN
+     * =========================================================================
+     */
+    function showModal(icon, title, text, buttons = null) {
+      document.getElementById('modal-icon').textContent = icon;
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-text').textContent = text;
+
+      const actionsEl = document.getElementById('modal-actions');
+      actionsEl.innerHTML = '';
+
+      const btnList = buttons || [{ text: 'Mengerti', class: 'btn-blue', action: () => closeModal() }];
+      btnList.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `btn-3d ${b.class} btn-sm`;
+        btn.textContent = b.text;
+        btn.onclick = b.action;
+        actionsEl.appendChild(btn);
+      });
+
+      document.getElementById('custom-modal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('custom-modal').classList.remove('open');
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#FACC15', '#3B82F6', '#22C55E', '#EF4444', '#A855F7'];
+      const pieces = Array.from({ length: 90 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 10 + 6,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: Math.random() * 3 + 2,
+        speedX: Math.random() * 2 - 1,
+        angle: Math.random() * 360
+      }));
+
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.angle += 4;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.angle * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 180) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      draw();
+    }
+  </script>
+</body>
+</html>
